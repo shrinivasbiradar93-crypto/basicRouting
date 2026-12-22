@@ -4,6 +4,7 @@ import { HomedashboardComponent } from "./components/homedashboard/homedashboard
 import { ProductsComponent } from "./components/products/products.component";
 import { UsersComponent } from "./components/users/users.component";
 import { NgModule } from "@angular/core";
+import { ReactiveFormComponent } from "./components/reactive-form/reactive-form.component";
 
 const routes: Routes = [
   { path: 'home',
@@ -17,6 +18,9 @@ const routes: Routes = [
 
   { path: 'fairs',
      component: FairsComponent },
+
+   { path: 'ReactiveForm',
+      component: ReactiveFormComponent },
 
   { path: '',
      redirectTo: 'home',

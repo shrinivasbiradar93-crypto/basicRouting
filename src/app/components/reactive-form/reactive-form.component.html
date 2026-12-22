@@ -1,0 +1,261 @@
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-10 offset-1">
+            <div class="card shadow bg-light text-black">
+                <div class="card-body">
+                    <form [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
+                        <div class="form-group">
+                            <label for="">Username*</label>
+                            <input type="text" class="form-control" formControlName="username">
+                            <strong class="text-danger"
+                                *ngIf="allControls['username'].touched && allControls['username'].hasError('required')">
+                                Username is required feild.
+                            </strong>
+                            <strong class="text-danger"
+                                *ngIf="allControls['username'].dirty && allControls['username'].hasError('minlength')">
+                                Username must have 5 Charecter
+                            </strong>
+                            <strong class="text-danger"
+                                *ngIf="allControls['username'].dirty && allControls['username'].hasError('maxlength')">
+                                Username Max Length is 12
+                            </strong>
+                        </div>
+                        <div class="form-group">
+                            <label for="">Email*</label>
+                            <input type="text" class="form-control" formControlName="email">
+                            <strong class="text-danger"
+                                *ngIf="allControls['email'].touched && allControls['email'].hasError('required')">
+                                Email is required feild.
+                            </strong>
+                        </div>
+                        <div class="form-group">
+                            <label for="">Employee ID*</label>
+                            <input type="text" class="form-control" formControlName="empId">
+                            <strong class="text-danger"
+                                *ngIf="allControls['empId'].touched && allControls['empId'].hasError('required')">
+                                Employee ID is required.
+                            </strong>
+                            <strong class="text-danger"
+                                *ngIf="allControls['empId'].dirty && allControls['empId'].hasError('invalidEmpId')">
+                                Employee ID Must be (E123).
+                            </strong>
+                        </div>
+
+                        <div class="form-group">
+                            <label [for]="gender" *ngFor="let gender of genderArr">&nbsp;
+                                <input type="radio" [value]="gender" formControlName="gender" [id]="gender">
+                                {{gender}}
+                            </label>
+                        </div>
+
+                        <div formArrayName="skills">
+                            <div class="row" *ngFor="let skill of skillsArr.controls; let i = index">
+                                <div class="col-10">
+                                    <input type="text" class="form-control mb-2" [formControlName]="i">
+                                    <strong class="text-danger"
+                                        *ngIf="skillsArr.touched && skillsArr.hasError('required')">
+                                        Skill is required feild.
+                                    </strong>
+                                </div>
+                                <div class="col-2" *ngIf="i > 0">
+                                    <button (click)="onRemoveSkill(i)" type="button"
+                                        class="btn btn-sm btn-danger mt-1">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button *ngIf="skillsArr.length < 5" [disabled]="skillsArr.invalid" (click)="onSkillAdd()"
+                            type="button" class="btn btn-sm btn-danger mt-2">
+                            Add Skill
+                        </button>
+
+                        <div class="row">
+                            <div class="col-md-6" formGroupName="address">
+                                <h3>Current Address</h3>
+                                <div class="form-group" formGroupName="current">
+                                    <label for="country">Country<sup>*</sup></label>
+                                    <select type="text" class="form-control" formControlName="country">
+                                        <option [value]="contr" *ngFor="let contr of countriesArr">
+                                            {{contr}}
+                                        </option>
+                                    </select>
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('current.country')?.touched && allControls['address'].get('current.country')?.hasError('required')">
+                                        Country is required feild.
+                                    </strong>
+                                </div>
+
+                                <div class="form-group" formGroupName="current">
+                                    <label for="state">State<sup>*</sup></label>
+                                    <input type="text" class="form-control" formControlName="state">
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('current.state')?.touched && allControls['address'].get('current.state')?.hasError('required')">
+                                        State is required feild.
+                                    </strong>
+                                </div>
+                                <div class="form-group" formGroupName="current">
+                                    <label for="city">City<sup>*</sup></label>
+                                    <input type="text" class="form-control" formControlName="city">
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('current.city')?.touched && allControls['address'].get('current.city')?.hasError('required')">
+                                        City is required feild.
+                                    </strong>
+                                </div>
+                                <div class="form-group" formGroupName="current">
+                                    <label for="pincode">Pincode<sup>*</sup></label>
+                                    <input type="text" class="form-control" formControlName="pincode">
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('current.pincode')?.touched && allControls['address'].get('current.pincode')?.hasError('required')">
+                                        Pincode is required feild.
+                                    </strong>
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('current.pincode')?.dirty && allControls['address'].get('current.pincode')?.hasError('pattern')">
+                                        Pincode should be number.
+                                    </strong>
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('current.pincode')?.dirty && allControls['address'].get('current.pincode')?.hasError('maxlength')">
+                                        Pincode is valid 6 numbers.
+                                    </strong>
+                                </div>
+                            </div>
+                            <div class="col-md-6" formGroupName="address">
+                                <h3>Permenent Address</h3>
+                                <div class="form-group" formGroupName="permenent">
+                                    <label for="country">Country<sup>*</sup></label>
+                                    <select type="text" class="form-control" formControlName="country">
+                                        <option [value]="contr" *ngFor="let contr of countriesArr">
+                                            {{contr}}
+                                        </option>
+                                    </select>
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('permenent.country')?.touched && allControls['address'].get('permenent.country')?.hasError('required')">
+                                        Country is required feild.
+                                    </strong>
+                                </div>
+                                <div class="form-group" formGroupName="permenent">
+                                    <label for="state">State<sup>*</sup></label>
+                                    <input type="text" class="form-control" formControlName="state">
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('permenent.state')?.touched && allControls['address'].get('permenent.state')?.hasError('required')">
+                                        State is required feild.
+                                    </strong>
+                                </div>
+                                <div class="form-group" formGroupName="permenent">
+                                    <label for="city">City<sup>*</sup></label>
+                                    <input type="text" class="form-control" formControlName="city">
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('permenent.city')?.touched && allControls['address'].get('permenent.city')?.hasError('required')">
+                                        City is required feild.
+                                    </strong>
+                                </div>
+                                <div class="form-group" formGroupName="permenent">
+                                    <label for="pincode">Pincode<sup>*</sup></label>
+                                    <input type="text" class="form-control" formControlName="pincode">
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('permenent.pincode')?.touched && allControls['address'].get('permenent.pincode')?.hasError('required')">
+                                        Pincode is required feild.
+                                    </strong>
+                                    <strong class="text-danger"
+                                        *ngIf="allControls['address'].get('permenent.pincode')?.dirty && allControls['address'].get('permenent.pincode')?.hasError('pattern')">
+                                        Pincode should be number.
+                                    </strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="">
+                                <input type="checkbox" formControlName="isSameAddress">
+                                Is Address Same
+                            </label>
+                        </div>
+
+                        <div class="form-group" formArrayName="dependents">
+                            <div class="row" *ngFor="let dep of dependent.controls; let i = index" [formGroupName]="i">
+                                <div class="col">
+                                    <label for="fullname">Full Name</label>
+                                    <input type="text" class="form-control" formControlName="fullName">
+                                </div>
+                                <div class="col">
+                                    <label for="citizenShip">Citizen</label>
+                                    <input type="text" class="form-control" formControlName="citizenShip" readonly>
+                                </div>
+                                <div class="col">
+                                    <label for="relationShip">Relation</label>
+
+                                    <input type="text" class="form-control" formControlName="relationShip">
+                                </div>
+                                <div class="col">
+                                    <label for="isTravlingWithMe">Is Travling With Me</label>
+                                    <select type="text" class="form-control" formControlName="isTravlingWithMe">
+                                        <option [ngValue]="true">Yes</option>
+                                        <option [ngValue]="false">No</option>
+                                    </select>
+                                </div>
+                                <div class="col">
+                                    <label for="relationShip">&nbsp;</label>
+                                    <br>
+                                    <button *ngIf="i > 0" type="button" class="btn btn-danger"> Remove
+                                    </button>
+                                </div>
+                            </div>
+
+                            <button (click)="addDependents()" type="button" class="btn btn-sm btn-primary mt-2">Add
+                                Dependents</button>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="password">Password*</label> &nbsp; &nbsp;
+                            <input (focus)="showPasswordToolTip = true" (blur)="showPasswordToolTip = false"
+                                [type]="isPasswordVisible? 'text' : 'password' " class="form-control"
+                                formControlName="password">
+
+                            <div class="input-group-append">
+                                <button (click)="onShowPass()" class="btn btn-outline-secondary" type="button"><i
+                                        class="fa-solid"
+                                        [ngClass]="isPasswordVisible? 'fa-eye-slash' : 'fa-eye'  "></i></button>
+                            </div>
+                        </div>
+
+                        <div *ngIf="showPasswordToolTip" class="card shadow bg-light text-black mt-2">
+                            <div class="card-body">
+                                <h6>Password must contain:</h6>
+                                <p class="mb-2" [class.text-success]="uppercase" [class.text-danger]="!uppercase">
+                                    {{uppercase ? '✓' : '✗'}}
+                                    At least one uppercase letter (A-Z)
+                                </p>
+                                <p class="mb-2" [class.text-success]="lowerCase" [class.text-danger]="!lowerCase">
+                                    {{lowerCase ? '✓' : '✗'}}
+                                    At least one lowercase letter (a-z)
+                                </p>
+                                <p class="mb-2" [class.text-success]="number" [class.text-danger]="!number">
+                                    {{number ? '✓' : '✗'}}
+                                    At least one number (0-9)
+                                </p>
+                                <p class="mb-2" [class.text-success]="specialCahr" [class.text-danger]="!specialCahr">
+                                    {{specialCahr ? '✓' : '✗'}}
+                                    At least one special character (@, #, $)
+                                </p>
+                                <p class="mb-0" [class.text-success]="hasLength" [class.text-danger]="!hasLength">
+                                    {{hasLength ? '✓' : '✗'}}
+                                    Password length exactly 8 characters
+                                </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmpassword">Confirm Password*</label>
+                            <input type="text" class="form-control" formControlName="confirmpassword">
+
+                            <strong class="text-danger"
+                                *ngIf="allControls['confirmpassword'].dirty && allControls['confirmpassword'].hasError('passwordMismatch')">
+                                {{allControls['confirmpassword'].errors?.['passwordMismatch']}}
+                            </strong>
+                        </div>
+
+                        <button class="btn btn-primary rounded-pill btn-block">
+                            Sign Up
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

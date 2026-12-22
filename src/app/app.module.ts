@@ -8,6 +8,8 @@ import { UsersComponent } from './components/users/users.component';
 import { ProductsComponent } from './components/products/products.component';
 import { FairsComponent } from './components/fairs/fairs.component';
 import { AppRoutingModule } from './app-routing.module';
+import { ReactiveFormComponent } from './components/reactive-form/reactive-form.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 
@@ -19,12 +21,14 @@ import { AppRoutingModule } from './app-routing.module';
     HomedashboardComponent,
     UsersComponent,
     ProductsComponent,
-    FairsComponent
+    FairsComponent,
+    ReactiveFormComponent
     
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    ReactiveFormsModule
 ],
   providers: [],
   bootstrap: [AppComponent]
