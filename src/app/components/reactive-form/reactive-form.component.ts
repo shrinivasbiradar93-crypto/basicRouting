@@ -29,8 +29,6 @@ export class ReactiveFormComponent implements OnInit {
     this.passwordHandler()
     this.confirmPasswordHandler()
     this.addDependents()
-    // this.onsaveVal()
-    //  console.log(this.permAddressval);
 
   }
 
@@ -104,7 +102,21 @@ export class ReactiveFormComponent implements OnInit {
       this.dependent.push(group)
 
     }
+  }
 
+   handlecurrentAddress() {
+    const currentAddress = this.signUpForm.get('address')?.get('current');
+    currentAddress?.valueChanges
+      .subscribe(res => {
+        console.log(currentAddress.valid);
+
+        if (currentAddress.valid) {
+          this.signUpForm.get('isSameAddress')?.enable()
+        } else {
+          this.signUpForm.get('isSameAddress')?.reset()
+          this.signUpForm.get('isSameAddress')?.disable()
+        }
+      })
   }
 
   handlePermenentAddress() {
@@ -125,21 +137,7 @@ export class ReactiveFormComponent implements OnInit {
       })
   }
 
-  handlecurrentAddress() {
-    const currentAddress = this.signUpForm.get('address')?.get('current');
-    currentAddress?.valueChanges
-      .subscribe(res => {
-        console.log(currentAddress.valid);
-
-        if (currentAddress.valid) {
-          this.signUpForm.get('isSameAddress')?.enable()
-        } else {
-          this.signUpForm.get('isSameAddress')?.reset()
-          this.signUpForm.get('isSameAddress')?.disable()
-        }
-      })
-  }
-
+ 
   get allControls() {
     return this.signUpForm.controls
   }
@@ -167,21 +165,23 @@ export class ReactiveFormComponent implements OnInit {
   }
 
   confirmPasswordHandler() {
-    const password = this.signUpForm.get('password')?.value
-    const confirmpassword = this.signUpForm.get('confirmpassword')
 
-    confirmpassword?.valueChanges
-      .subscribe(val => {
-        if (val === password) {
-          confirmpassword.setErrors(null)
-        } else {
-          confirmpassword.setErrors({
-            passwordMismatch: `Password and Confirm Password must be same.`
-          })
-        }
-      })
+  const password = this.signUpForm.get('password');
+  const confirmPassword = this.signUpForm.get('confirmpassword');
 
-  }
+  confirmPassword?.valueChanges.subscribe(val => {
+
+    if (val === password?.value) {
+      confirmPassword.setErrors(null);
+    } else {
+      confirmPassword.setErrors({
+        passwordMismatch: 'Password and Confirm Password must be same.'
+      });
+    }
+
+  });
+
+}
 
   onShowPass() {
     this.isPasswordVisible = !this.isPasswordVisible
@@ -200,12 +200,15 @@ export class ReactiveFormComponent implements OnInit {
 
   }
 
+  onRemoveDependents(i: number) {
+    this.dependent.removeAt(i);
+  }
+
 
   onSignUp() {
     console.log(this.signUpForm);
     console.log(this.signUpForm.value);
 
   }
-
 
 }

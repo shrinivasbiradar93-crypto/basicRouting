@@ -1,7 +1,9 @@
 <div class="container mt-3">
     <div class="row">
-        <div class="col-md-10 offset-1">
-            <div class="card shadow bg-light text-black">
+        <div class="col-md-12">
+            <div class="card shadow bg-light text-black p-0">
+                <h4 class="bg-primary p-3 text-white">Reactive Form</h4>
+
                 <div class="card-body">
                     <form [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
                         <div class="form-group">
@@ -64,7 +66,7 @@
                             </div>
                         </div>
                         <button *ngIf="skillsArr.length < 5" [disabled]="skillsArr.invalid" (click)="onSkillAdd()"
-                            type="button" class="btn btn-sm btn-danger mt-2">
+                            type="button" class="btn btn-sm btn-primary mt-2 mb-4">
                             Add Skill
                         </button>
 
@@ -169,7 +171,10 @@
                         </div>
 
                         <div class="form-group" formArrayName="dependents">
-                            <div class="row" *ngFor="let dep of dependent.controls; let i = index" [formGroupName]="i">
+
+                            <label for="">Dependents </label>
+                            <div class="row mt-2" *ngFor="let dep of dependent.controls; let i = index"
+                                [formGroupName]="i">
                                 <div class="col">
                                     <label for="fullname">Full Name</label>
                                     <input type="text" class="form-control" formControlName="fullName">
@@ -193,26 +198,39 @@
                                 <div class="col">
                                     <label for="relationShip">&nbsp;</label>
                                     <br>
-                                    <button *ngIf="i > 0" type="button" class="btn btn-danger"> Remove
+                                    <button (click)="onRemoveDependents(i)" *ngIf="i > 0" type="button"
+                                        class="btn btn-danger"> Remove
                                     </button>
                                 </div>
+
+
                             </div>
 
-                            <button (click)="addDependents()" type="button" class="btn btn-sm btn-primary mt-2">Add
+                            <button (click)="addDependents()" type="button" class="btn btn-sm btn-primary mt-3 mb-3">Add
                                 Dependents</button>
                         </div>
+                        <div class="form-group">
 
-                        <div class="input-group">
-                            <label for="password">Password*</label> &nbsp; &nbsp;
-                            <input (focus)="showPasswordToolTip = true" (blur)="showPasswordToolTip = false"
-                                [type]="isPasswordVisible? 'text' : 'password' " class="form-control"
-                                formControlName="password">
+                            <label for="password">Password*</label>
 
-                            <div class="input-group-append">
-                                <button (click)="onShowPass()" class="btn btn-outline-secondary" type="button"><i
-                                        class="fa-solid"
-                                        [ngClass]="isPasswordVisible? 'fa-eye-slash' : 'fa-eye'  "></i></button>
+                            <div class="input-group">
+
+                                <input id="password" (focus)="showPasswordToolTip = true"
+                                    (blur)="showPasswordToolTip = false"
+                                    [type]="isPasswordVisible ? 'text' : 'password'" class="form-control"
+                                    formControlName="password">
+
+                                <div class="input-group-append">
+                                    <button (click)="onShowPass()" class="btn btn-outline-secondary" type="button">
+
+                                        <i class="fa-solid" [ngClass]="isPasswordVisible ? 'fa-eye-slash' : 'fa-eye'">
+                                        </i>
+
+                                    </button>
+                                </div>
+
                             </div>
+
                         </div>
 
                         <div *ngIf="showPasswordToolTip" class="card shadow bg-light text-black mt-2">
@@ -240,6 +258,7 @@
                                 </p>
                             </div>
                         </div>
+
                         <div class="form-group">
                             <label for="confirmpassword">Confirm Password*</label>
                             <input type="text" class="form-control" formControlName="confirmpassword">
@@ -250,7 +269,7 @@
                             </strong>
                         </div>
 
-                        <button class="btn btn-primary rounded-pill btn-block">
+                        <button class="btn btn-primary  btn-block">
                             Sign Up
                         </button>
                     </form>
